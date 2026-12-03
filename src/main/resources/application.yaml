@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: spring-security-demo
+
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: testapp
+            client-secret: ${KEYCLOAK_CLIENT_SECRET}
+            client-name: testappNAME
+            authorization-grant-type: authorization_code
+            scope: openid, profile, email
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/gz_realm
+
+
+
+management:
+  endpoints:
+    web:
+      base-path: /v1
+      exposure:
+        include: health
